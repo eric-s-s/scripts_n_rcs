@@ -1,3 +1,5 @@
 systemd/user/touchpad-autoswitch.service
 nvim/lua/plugins/noice-shell.lua
+nvim/lazyvim.json
+nvim/lazy-lock.json
 opencode/opencode.json
