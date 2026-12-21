@@ -6,6 +6,15 @@ sudo update-alternatives --config editor
 sudo visudo
     user-name ALL = (ALL) NOPASSWD: ALL
 
+omarchy ssh-agent
+    omarchy setup security ssh-agent
+
+    temp notes:
+        systemctl --user disable --now ssh-agent.service ssh-agent.socket
+        rm files
+        systemctl --user daemon-reload
+        systemctl --user reset-failed
+
 
 apt-get install git
     sudo apt install xclip
