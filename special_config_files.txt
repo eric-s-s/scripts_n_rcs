@@ -1,2 +1,3 @@
 systemd/user/touchpad-autoswitch.service
 nvim/lua/plugins/noice-shell.lua
+opencode/opencode.json
