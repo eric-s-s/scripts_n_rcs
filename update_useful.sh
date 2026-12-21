@@ -9,9 +9,6 @@ done < special_config_files.txt
 
 for file in ~/bin/*; do
   [[ -f "$file" ]] || continue
-  case "${file##*/}" in
-    *jetbrains*|*oc*) continue ;;
-  esac
   cp "$file" bin-files
 done
 
