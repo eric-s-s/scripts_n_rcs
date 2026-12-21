@@ -11,7 +11,7 @@ hl.monitor({ output = "eDP-1", mode = "preferred", position = "auto", scale = 2 
 
 -- Dell 27-inch 1080p on DP-1 (SE2717H or SE2719H). "highres" picks the best
 -- refresh rate the plugged-in panel advertises: 75Hz on the SE2717H, 60Hz on the SE2719H.
-hl.monitor({ output = "DP-1", mode = "highres", position = "auto", scale = 1.6 })
+hl.monitor({ output = "DP-1", mode = "highres", position = "auto", scale = 1.25 })
 
 -- Keep each rule above on one line with a plain number for scale.
 -- Super+Slash and Super+Alt+Slash edit the matching line in place and
@@ -20,7 +20,7 @@ hl.monitor({ output = "DP-1", mode = "highres", position = "auto", scale = 1.6 }
 -- GDK_SCALE is session-wide and integer-only. It sizes X11/XWayland windows,
 -- which Omarchy leaves unscaled by the compositor so they stay crisp.
 -- Restart an app for a change to reach it.
-local omarchy_gdk_scale = 2
+local omarchy_gdk_scale = 1
 hl.env("GDK_SCALE", tostring(omarchy_gdk_scale))
 
 -- Use only the external monitor whenever one is plugged in.

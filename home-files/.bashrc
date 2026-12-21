@@ -86,28 +86,24 @@ if [ -d $HOME/.bash.d ]; then
 fi
 
 
-# kubectl bash completion
-source <(kubectl completion bash)
 
 export WORKSPACE="$HOME/workspace"
 
 export NVM_DIR="$([ -z "${XDG_CONFIG_HOME-}" ] && printf %s "${HOME}/.nvm" || printf %s "${XDG_CONFIG_HOME}/nvm")"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh" # This loads nvm
 
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
-
-# Generated for envman. Do not edit.
-[ -s "$HOME/.config/envman/load.sh" ] && source "$HOME/.config/envman/load.sh"
-
-
-# AWS CLI bash completion
-# complete -C '/usr/local/bin/aws_completer' aws
 
 TZ=America/New_York;export TZ
-eval "$(uv generate-shell-completion bash)"
 
 # add coding agent to PATH
 export PATH=$PATH:$HOME/agent-system/bin
 
 . "$HOME/.local/share/../bin/env"
 
+# code completrions
+source <(kubectl completion bash)
+source <(opencode --completions bash)
+eval "$(uv generate-shell-completion bash)"
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+# AWS CLI bash completion
+# complete -C '/usr/local/bin/aws_completer' aws
