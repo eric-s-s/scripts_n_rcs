@@ -1,5 +1,8 @@
 #! /bin/bash
 
+# Run from the repo, wherever this was called from
+cd "$(dirname "$(readlink -f "$0")")" || exit 1
+
 echo "missing config files=.config/pip/pip.conf .pypirc .aws/config"
 
 
@@ -27,7 +30,7 @@ for file in bin-files/*; do
   [[ -f "$file" ]] || continue
   name="${file##*/}"
   mv-to-old-files-dir "${HOME}/bin/${name}" "${HOME}/old-bin-files/"
-  cp $file "${HOME}/bin/"
+  cp "$file" "${HOME}/bin/"
 done
 
 
