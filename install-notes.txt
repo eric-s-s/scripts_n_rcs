@@ -4,8 +4,12 @@
 whoami
 sudo update-alternatives --config editor
 sudo visudo
-    user-name ALL = (ALL) NOPASSWD: ALL
+    <user-name> ALL = (ALL) NOPASSWD: ALL
+also sudo visudo -f /etc/sudoers.d/some-file
+    <username> ALL=(ALL) NOPASSWD: ALL
 
+omarchy ssh-agent
+    omarchy setup security ssh-agent
 
 apt-get install git
     sudo apt install xclip

@@ -1,5 +1,8 @@
 #! /bin/bash
 
+# Run from the repo, wherever this was called from
+cd "$(dirname "$(readlink -f "$0")")" || exit 1
+
 echo "missing config files=.config/pip/pip.conf .pypirc .aws/config"
 
 
@@ -21,12 +24,15 @@ while IFS= read -r short_file_name; do
 done < home_files.txt
 
 
-mkdir -p "${HOME}/old-bin-files"
+mkdir -p "${HOME}/bin" "${HOME}/old-bin-files"
 
-while IFS= read -r short_file_name; do
-  mv-to-old-files-dir "${HOME}/${short_file_name}" "${HOME}/old-bin-files/"
-  cp "bin-files/${short_file_name}" "${HOME}/bin/"
-done < bin_files.txt
+for file in bin-files/*; do
+  [[ -f "$file" ]] || continue
+  name="${file##*/}"
+  mv-to-old-files-dir "${HOME}/bin/${name}" "${HOME}/old-bin-files/"
+  cp "$file" "${HOME}/bin/"
+done
+
 
 # Every file under the repo .config tree, with its path relative to .config
 while IFS= read -r config_file; do

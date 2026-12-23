@@ -1,4 +1,5 @@
-systemd/user/ssh-agent.service
 systemd/user/touchpad-autoswitch.service
-environment.d/ssh-agent.conf
 nvim/lua/plugins/noice-shell.lua
+nvim/lazyvim.json
+nvim/lazy-lock.json
+opencode/opencode.json
