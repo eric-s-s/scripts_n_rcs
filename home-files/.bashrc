@@ -100,7 +100,7 @@ export PATH=$PATH:$HOME/agent-system/bin
 
 . "$HOME/.local/share/../bin/env"
 
-# code completrions
+# code completions
 source <(kubectl completion bash)
 source <(opencode --completions bash)
 eval "$(uv generate-shell-completion bash)"
